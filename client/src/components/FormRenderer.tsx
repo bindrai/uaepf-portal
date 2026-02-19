@@ -1,10 +1,11 @@
 // Design: "Equestrian Institutional" — Playfair Display headings, DM Sans body, navy + gold
 // This component renders any of the 22 forms dynamically from the FormConfig data
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { FormConfig, FormField } from '@/lib/formsData';
+import { generateFormPdf } from '@/lib/generatePdf';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
-import { CreditCard, CheckCircle2, Upload, Info } from 'lucide-react';
+import { CreditCard, CheckCircle2, Upload, Info, Download } from 'lucide-react';
 
 interface FormRendererProps {
   form: FormConfig;
@@ -14,19 +15,22 @@ export default function FormRenderer({ form }: FormRendererProps) {
   const [values, setValues] = useState<Record<string, any>>({});
   const [submitted, setSubmitted] = useState(false);
   const [showPayment, setShowPayment] = useState(false);
+  const [refNumber, setRefNumber] = useState('');
 
   const setValue = useCallback((name: string, value: any) => {
     setValues(prev => ({ ...prev, [name]: value }));
   }, []);
 
-  const isFieldVisible = (field: FormField): boolean => {
+  const isFieldVisible = useCallback((field: FormField): boolean => {
     if (!field.conditionalOn) return true;
     const { field: depField, value: depValue } = field.conditionalOn;
     if (typeof depValue === 'boolean') {
       return depValue ? !values[depField] : !!values[depField] || values[depField] === undefined;
     }
     return values[depField] === depValue;
-  };
+  }, [values]);
+
+  const visibleFields = useMemo(() => form.fields.filter(isFieldVisible), [form.fields, isFieldVisible]);
 
   const needsPayment = form.fee && (!form.fee.conditional || values[form.fee.conditionField || '']);
 
@@ -36,10 +40,17 @@ export default function FormRenderer({ form }: FormRendererProps) {
       setShowPayment(true);
       return;
     }
+    const ref = `UAEPF-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 9999)).padStart(4, '0')}`;
+    setRefNumber(ref);
     setSubmitted(true);
     toast.success('Form submitted successfully!', {
-      description: `Reference: UAEPF-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 9999)).padStart(4, '0')}`,
+      description: `Reference: ${ref}`,
     });
+  };
+
+  const handleDownloadPdf = () => {
+    generateFormPdf(form, values, refNumber, visibleFields);
+    toast.success('PDF downloaded!');
   };
 
   if (submitted) {
@@ -55,9 +66,25 @@ export default function FormRenderer({ form }: FormRendererProps) {
         <div className="inline-block px-4 py-2 mt-4" style={{ backgroundColor: '#F0EDE4', fontFamily: 'DM Sans, sans-serif' }}>
           <span className="text-xs" style={{ color: '#888' }}>Reference Number</span>
           <div className="text-lg font-semibold" style={{ color: '#1A2B6D', fontFamily: 'DM Sans, sans-serif', letterSpacing: '0.05em' }}>
-            UAEPF-{new Date().getFullYear()}-{String(Math.floor(Math.random() * 9999)).padStart(4, '0')}
+            {refNumber}
           </div>
         </div>
+
+        {/* Download PDF Button */}
+        <div className="mt-6">
+          <Button
+            onClick={handleDownloadPdf}
+            className="px-6 py-3 flex items-center gap-2 mx-auto"
+            style={{ backgroundColor: '#C5A55A', color: '#1A2B6D', fontFamily: 'DM Sans, sans-serif', fontSize: 14 }}
+          >
+            <Download size={16} />
+            Download PDF Receipt
+          </Button>
+          <p className="text-xs mt-2" style={{ fontFamily: 'DM Sans, sans-serif', color: '#888' }}>
+            Save a copy of your submission for your records
+          </p>
+        </div>
+
         <div className="mt-6 p-4 mx-auto" style={{ maxWidth: 480, backgroundColor: '#F8F7F2', border: '1px solid #E8E4D8' }}>
           <div className="text-xs font-semibold mb-2" style={{ color: '#1A2B6D', fontFamily: 'DM Sans, sans-serif' }}>
             Notification Preview
@@ -71,7 +98,7 @@ export default function FormRenderer({ form }: FormRendererProps) {
         <Button
           className="mt-8"
           style={{ backgroundColor: '#1A2B6D', color: '#FAFAF5', fontFamily: 'DM Sans, sans-serif' }}
-          onClick={() => { setSubmitted(false); setValues({}); setShowPayment(false); }}
+          onClick={() => { setSubmitted(false); setValues({}); setShowPayment(false); setRefNumber(''); }}
         >
           Submit Another
         </Button>
@@ -125,7 +152,6 @@ export default function FormRenderer({ form }: FormRendererProps) {
             </div>
           </div>
           <div className="flex items-center gap-2 text-xs" style={{ color: '#888', fontFamily: 'DM Sans, sans-serif' }}>
-            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1" alt="" style={{ width: 0, height: 0 }} />
             <span>Powered by Stripe &middot; 3.5% processing fee applies &middot; Simulated payment</span>
           </div>
         </div>

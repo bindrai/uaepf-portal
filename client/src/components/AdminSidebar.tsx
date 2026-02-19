@@ -1,7 +1,7 @@
 // Design: "Equestrian Institutional" — navy sidebar with gold accents
 import { Link, useLocation } from 'wouter';
 import { CDN } from '@/lib/constants';
-import { BarChart3, DollarSign, Cake, ArrowLeft } from 'lucide-react';
+import { BarChart3, DollarSign, Cake, ArrowLeft, LogOut } from 'lucide-react';
 
 const ADMIN_NAV = [
   { label: 'Statistics Dashboard', href: '/admin', icon: BarChart3 },
@@ -50,12 +50,23 @@ export default function AdminSidebar() {
       <div className="p-5 border-t" style={{ borderColor: '#C5A55A33' }}>
         <Link
           href="/"
-          className="flex items-center gap-2 text-xs no-underline"
+          className="flex items-center gap-2 text-xs no-underline mb-3"
           style={{ color: '#FAFAF5AA', fontFamily: 'DM Sans, sans-serif' }}
         >
           <ArrowLeft size={14} />
           Back to Public Portal
         </Link>
+        <button
+          onClick={() => {
+            sessionStorage.removeItem('uaepf_admin_auth');
+            window.location.href = '/admin';
+          }}
+          className="flex items-center gap-2 text-xs w-full"
+          style={{ color: '#C5A55A88', fontFamily: 'DM Sans, sans-serif', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+        >
+          <LogOut size={14} />
+          Sign Out
+        </button>
       </div>
     </aside>
   );

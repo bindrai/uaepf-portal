@@ -29,13 +29,10 @@ export interface FormConfig {
 }
 
 export const UAE_CLUBS = [
-  'Abu Dhabi Polo Club',
   'Al Habtoor Polo Resort & Club',
-  'Al Ain Equestrian, Shooting & Golf Club',
   'Desert Palm Polo Club',
   'Dubai Polo & Equestrian Club',
   'Ghantoot Racing & Polo Club',
-  'Jebel Ali Polo Club',
 ];
 
 export const FORMS: FormConfig[] = [

@@ -71,7 +71,7 @@ export default function Home() {
             { num: '22', label: 'Digital Forms' },
             { num: '13', label: 'Revenue Forms' },
             { num: '9', label: 'Free Forms' },
-            { num: '7', label: 'Affiliated Clubs' },
+            { num: '4', label: 'Affiliated Clubs' },
           ].map(s => (
             <div key={s.label}>
               <div className="text-2xl font-bold" style={{ fontFamily: 'Playfair Display, serif', color: '#C5A55A' }}>{s.num}</div>
