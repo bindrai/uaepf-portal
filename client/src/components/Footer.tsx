@@ -47,7 +47,7 @@ export default function Footer() {
             </div>
             <div className="grid grid-cols-2 gap-2">
               {[
-                { label: 'About', href: '/about' },
+                { label: 'About', href: '/' },
                 { label: 'Tournaments', href: '/tournaments' },
                 { label: 'Clubs', href: '/clubs' },
                 { label: 'Players', href: '/members' },

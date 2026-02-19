@@ -51,7 +51,7 @@ export default function Home() {
                   <ArrowRight size={16} />
                 </button>
               </Link>
-              <Link href="/about">
+              <Link href="/">
                 <button className="px-6 py-3 text-sm font-semibold flex items-center gap-2 border" style={{ borderColor: '#C5A55A88', color: '#FAFAF5', fontFamily: 'DM Sans, sans-serif', backgroundColor: 'transparent' }}>
                   About UAEPF
                 </button>

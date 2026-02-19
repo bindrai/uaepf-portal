@@ -6,7 +6,6 @@ import { useState, useRef, useEffect } from 'react';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
   { label: 'Tournaments', href: '/tournaments' },
   { label: 'Clubs', href: '/clubs' },
   { label: 'Players', href: '/members' },

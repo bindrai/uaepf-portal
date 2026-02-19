@@ -29,8 +29,8 @@ function AdminRoute({ component: Component }: { component: React.ComponentType }
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/about" component={About} />
+      <Route path="/" component={About} />
+      <Route path="/portal" component={Home} />
       <Route path="/forms" component={Forms} />
       <Route path="/forms/:id" component={FormDetail} />
       <Route path="/tournaments" component={Tournaments} />
