@@ -12,9 +12,12 @@ export const FEDERATION = {
   name: 'UAE Polo Federation',
   shortName: 'UAEPF',
   website: 'https://uaepolofederation.com',
-  email: 'admin@uaepf.com',
-  instagram: '@uaepolofederation',
+  email: 'info@uaepolofederation.com',
+  instagram: '@uaepolofederation.com',
+  twitter: '@uaepolofederat1',
   tagline: 'Governing Polo in the United Arab Emirates under HPA Standards',
+  about: 'The UAE Polo Federation is the official governing body of the sport of polo in the United Arab Emirates. The association has been organized to promote the game of polo with the goal of improving the sport, coordinating the activities of its affiliated clubs and registered players and providing rules, handicaps and conditions for those tournaments, competitions, including the safety of participants.',
+  photographer: 'Khalil Ali',
 };
 
 export const COLORS = {

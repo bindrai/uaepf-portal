@@ -6,8 +6,13 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import AdminGuard from "./components/AdminGuard";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import About from "./pages/About";
 import Forms from "./pages/Forms";
 import FormDetail from "./pages/FormDetail";
+import Tournaments from "./pages/Tournaments";
+import Clubs from "./pages/Clubs";
+import Members from "./pages/Members";
+import News from "./pages/News";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminFines from "./pages/AdminFines";
 import AdminBirthday from "./pages/AdminBirthday";
@@ -25,8 +30,13 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/about" component={About} />
       <Route path="/forms" component={Forms} />
       <Route path="/forms/:id" component={FormDetail} />
+      <Route path="/tournaments" component={Tournaments} />
+      <Route path="/clubs" component={Clubs} />
+      <Route path="/members" component={Members} />
+      <Route path="/news" component={News} />
       <Route path="/board" component={Board} />
       <Route path="/admin">
         {() => <AdminRoute component={AdminDashboard} />}

@@ -1,13 +1,18 @@
 // Design: "Equestrian Institutional" — Playfair Display headings, navy + gold
 import { Link, useLocation } from 'wouter';
 import { CDN, FEDERATION } from '@/lib/constants';
-import { Menu, X, Shield, Lock } from 'lucide-react';
-import { useState } from 'react';
+import { Menu, X, Lock, ChevronDown } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '/' },
-  { label: 'Governance Forms', href: '/forms' },
+  { label: 'About', href: '/about' },
+  { label: 'Tournaments', href: '/tournaments' },
+  { label: 'Clubs', href: '/clubs' },
+  { label: 'Players', href: '/members' },
+  { label: 'News', href: '/news' },
   { label: 'Board', href: '/board' },
+  { label: 'Forms', href: '/forms' },
 ];
 
 export default function Header() {
@@ -40,40 +45,44 @@ export default function Header() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1">
-          {NAV_ITEMS.map(item => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="px-4 py-2 text-sm no-underline transition-colors"
-              style={{
-                color: location === item.href ? '#C5A55A' : '#FAFAF5CC',
-                fontFamily: 'DM Sans, sans-serif',
-                fontWeight: location === item.href ? 600 : 400,
-                borderBottom: location === item.href ? '2px solid #C5A55A' : '2px solid transparent',
-              }}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <div className="w-px h-6 mx-2" style={{ backgroundColor: '#FAFAF533' }} />
+        <nav className="hidden lg:flex items-center gap-0.5">
+          {NAV_ITEMS.map(item => {
+            const isActive = item.href === '/' ? location === '/' : location.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="px-3 py-2 text-xs no-underline transition-colors"
+                style={{
+                  color: isActive ? '#C5A55A' : '#FAFAF5CC',
+                  fontFamily: 'DM Sans, sans-serif',
+                  fontWeight: isActive ? 600 : 400,
+                  borderBottom: isActive ? '2px solid #C5A55A' : '2px solid transparent',
+                  letterSpacing: '0.02em',
+                }}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <div className="w-px h-5 mx-2" style={{ backgroundColor: '#FAFAF533' }} />
           <Link
             href="/admin"
-            className="flex items-center gap-2 px-4 py-2 text-sm no-underline transition-colors"
+            className="flex items-center gap-1.5 px-3 py-2 text-xs no-underline transition-colors"
             style={{
               color: isAdmin ? '#C5A55A' : '#FAFAF5AA',
               fontFamily: 'DM Sans, sans-serif',
               fontWeight: isAdmin ? 600 : 400,
             }}
           >
-            <Lock size={14} />
-            Admin Portal
+            <Lock size={12} />
+            Admin
           </Link>
         </nav>
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden p-2"
+          className="lg:hidden p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
           style={{ color: '#FAFAF5' }}
         >
@@ -83,22 +92,25 @@ export default function Header() {
 
       {/* Mobile Nav */}
       {mobileOpen && (
-        <div className="md:hidden border-t" style={{ borderColor: '#C5A55A33', backgroundColor: '#1A2B6D' }}>
-          {NAV_ITEMS.map(item => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="block px-6 py-3 text-sm no-underline"
-              style={{
-                color: location === item.href ? '#C5A55A' : '#FAFAF5CC',
-                fontFamily: 'DM Sans, sans-serif',
-                fontWeight: location === item.href ? 600 : 400,
-              }}
-              onClick={() => setMobileOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <div className="lg:hidden border-t" style={{ borderColor: '#C5A55A33', backgroundColor: '#1A2B6D' }}>
+          {NAV_ITEMS.map(item => {
+            const isActive = item.href === '/' ? location === '/' : location.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="block px-6 py-3 text-sm no-underline"
+                style={{
+                  color: isActive ? '#C5A55A' : '#FAFAF5CC',
+                  fontFamily: 'DM Sans, sans-serif',
+                  fontWeight: isActive ? 600 : 400,
+                }}
+                onClick={() => setMobileOpen(false)}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           <Link
             href="/admin"
             className="flex items-center gap-2 px-6 py-3 text-sm no-underline border-t"

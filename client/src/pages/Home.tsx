@@ -3,8 +3,9 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'wouter';
 import { CDN, FEDERATION } from '@/lib/constants';
-import { FORMS, FORM_CATEGORIES } from '@/lib/formsData';
-import { Shield, FileText, CreditCard, BarChart3, Lock, UserPlus, Trophy, Heart, BookOpen, ArrowRight } from 'lucide-react';
+import { FORMS } from '@/lib/formsData';
+import { PLAYER_STATS } from '@/lib/playersData';
+import { Shield, FileText, CreditCard, BarChart3, Lock, UserPlus, Trophy, Heart, BookOpen, ArrowRight, Users, Award, Newspaper } from 'lucide-react';
 
 const FEATURES = [
   { icon: FileText, title: '22 Digital Forms', desc: 'HPA-compliant governance forms with conditional logic and file uploads' },
@@ -21,9 +22,6 @@ const QUICK_FORMS = [
 ];
 
 export default function Home() {
-  const paidCount = FORMS.filter(f => f.fee && !f.fee.conditional).length;
-  const freeCount = FORMS.filter(f => !f.fee).length;
-
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#FAFAF5' }}>
       <Header />
@@ -53,10 +51,9 @@ export default function Home() {
                   <ArrowRight size={16} />
                 </button>
               </Link>
-              <Link href="/admin">
+              <Link href="/about">
                 <button className="px-6 py-3 text-sm font-semibold flex items-center gap-2 border" style={{ borderColor: '#C5A55A88', color: '#FAFAF5', fontFamily: 'DM Sans, sans-serif', backgroundColor: 'transparent' }}>
-                  <Lock size={14} />
-                  Admin Portal
+                  About UAEPF
                 </button>
               </Link>
             </div>
@@ -66,12 +63,13 @@ export default function Home() {
 
       {/* Stats Bar */}
       <section style={{ backgroundColor: '#1A2B6D' }}>
-        <div className="container py-6 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+        <div className="container py-6 grid grid-cols-2 sm:grid-cols-5 gap-6 text-center">
           {[
+            { num: String(PLAYER_STATS.totalActive), label: 'Active Players' },
+            { num: '5', label: 'Affiliated Clubs' },
+            { num: '7', label: 'Tournaments 25/26' },
             { num: '22', label: 'Digital Forms' },
-            { num: '13', label: 'Revenue Forms' },
-            { num: '9', label: 'Free Forms' },
-            { num: '4', label: 'Affiliated Clubs' },
+            { num: String(PLAYER_STATS.totalActive + PLAYER_STATS.totalInactive), label: 'Total Registered' },
           ].map(s => (
             <div key={s.label}>
               <div className="text-2xl font-bold" style={{ fontFamily: 'Playfair Display, serif', color: '#C5A55A' }}>{s.num}</div>
@@ -81,79 +79,108 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Features */}
-      <section className="container py-16">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl mb-3" style={{ fontFamily: 'Playfair Display, serif', color: '#1A2B6D' }}>
-            Complete Digital Ecosystem
+      {/* Explore Sections */}
+      <section className="container py-14">
+        <div className="text-center mb-10">
+          <h2 className="text-2xl mb-3" style={{ fontFamily: 'Playfair Display, serif', color: '#1A2B6D' }}>
+            Explore the Federation
           </h2>
-          <div className="gold-rule mx-auto mb-4" style={{ maxWidth: 80 }} />
-          <p className="text-sm" style={{ fontFamily: 'DM Sans, sans-serif', color: '#888', maxWidth: 520, margin: '0 auto' }}>
-            A comprehensive governance platform designed for the UAE Polo Federation, fully compliant with HPA regulations.
-          </p>
+          <div className="gold-rule mx-auto mb-4" style={{ maxWidth: 60 }} />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {FEATURES.map(f => {
-            const Icon = f.icon;
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[
+            { title: 'Tournaments', desc: '7 tournaments in the 2025/26 season', href: '/tournaments', icon: Trophy },
+            { title: 'Clubs', desc: 'Four affiliated polo clubs across the UAE', href: '/clubs', icon: Users },
+            { title: 'Players & Handicaps', desc: `${PLAYER_STATS.totalActive} active registered players`, href: '/members', icon: Award },
+            { title: 'Latest News', desc: 'Results, announcements, and updates', href: '/news', icon: Newspaper },
+          ].map(item => {
+            const Icon = item.icon;
             return (
-              <div key={f.title} className="text-center">
-                <div className="inline-flex items-center justify-center mb-4" style={{ width: 56, height: 56, backgroundColor: '#1A2B6D0A' }}>
-                  <Icon size={24} style={{ color: '#1A2B6D' }} />
+              <Link key={item.href} href={item.href}>
+                <div className="p-6 border transition-all hover:shadow-md" style={{ borderColor: '#E8E4D8', cursor: 'pointer', backgroundColor: '#FFFFFF', height: '100%' }}>
+                  <Icon size={24} style={{ color: '#C5A55A', marginBottom: 12 }} />
+                  <h3 className="text-base mb-1" style={{ fontFamily: 'Playfair Display, serif', color: '#1A2B6D' }}>{item.title}</h3>
+                  <p className="text-xs" style={{ fontFamily: 'DM Sans, sans-serif', color: '#888' }}>{item.desc}</p>
                 </div>
-                <h3 className="text-base mb-2" style={{ fontFamily: 'Playfair Display, serif', color: '#1A2B6D' }}>{f.title}</h3>
-                <p className="text-xs leading-relaxed" style={{ fontFamily: 'DM Sans, sans-serif', color: '#888' }}>{f.desc}</p>
-              </div>
+              </Link>
             );
           })}
         </div>
       </section>
 
-      {/* Quick Access Forms */}
+      {/* Features */}
       <section style={{ backgroundColor: '#F0EDE4' }}>
-        <div className="container py-16">
+        <div className="container py-14">
           <div className="text-center mb-10">
             <h2 className="text-2xl mb-3" style={{ fontFamily: 'Playfair Display, serif', color: '#1A2B6D' }}>
-              Quick Access
+              Digital Governance Platform
             </h2>
             <div className="gold-rule mx-auto mb-4" style={{ maxWidth: 60 }} />
+            <p className="text-sm" style={{ fontFamily: 'DM Sans, sans-serif', color: '#888', maxWidth: 520, margin: '0 auto' }}>
+              A comprehensive governance platform designed for the UAE Polo Federation, fully compliant with HPA regulations.
+            </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {QUICK_FORMS.map(qf => {
-              const form = FORMS.find(f => f.id === qf.id)!;
-              const Icon = qf.icon;
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {FEATURES.map(f => {
+              const Icon = f.icon;
               return (
-                <Link key={qf.id} href={`/forms/${qf.id}`}>
-                  <div className="p-5 bg-white border transition-all hover:shadow-md" style={{ borderColor: '#E8E4D8', cursor: 'pointer' }}>
-                    <Icon size={20} style={{ color: qf.color }} />
-                    <h4 className="text-sm font-semibold mt-3 mb-1" style={{ fontFamily: 'DM Sans, sans-serif', color: '#1A2B6D' }}>
-                      {form.title}
-                    </h4>
-                    <p className="text-xs" style={{ fontFamily: 'DM Sans, sans-serif', color: '#888' }}>
-                      {form.hpaReference}
-                    </p>
-                    {form.fee && (
-                      <div className="mt-2 text-xs font-semibold" style={{ color: '#C5A55A', fontFamily: 'DM Sans, sans-serif' }}>
-                        AED {form.fee.amount.toLocaleString()}
-                      </div>
-                    )}
+                <div key={f.title} className="text-center">
+                  <div className="inline-flex items-center justify-center mb-4" style={{ width: 56, height: 56, backgroundColor: '#FFFFFF' }}>
+                    <Icon size={24} style={{ color: '#1A2B6D' }} />
                   </div>
-                </Link>
+                  <h3 className="text-base mb-2" style={{ fontFamily: 'Playfair Display, serif', color: '#1A2B6D' }}>{f.title}</h3>
+                  <p className="text-xs leading-relaxed" style={{ fontFamily: 'DM Sans, sans-serif', color: '#888' }}>{f.desc}</p>
+                </div>
               );
             })}
-          </div>
-          <div className="text-center mt-8">
-            <Link href="/forms">
-              <button className="text-sm font-semibold flex items-center gap-2 mx-auto" style={{ color: '#1A2B6D', fontFamily: 'DM Sans, sans-serif', background: 'none', border: 'none' }}>
-                View All 22 Forms
-                <ArrowRight size={14} />
-              </button>
-            </Link>
           </div>
         </div>
       </section>
 
+      {/* Quick Access Forms */}
+      <section className="container py-14">
+        <div className="text-center mb-10">
+          <h2 className="text-2xl mb-3" style={{ fontFamily: 'Playfair Display, serif', color: '#1A2B6D' }}>
+            Quick Access Forms
+          </h2>
+          <div className="gold-rule mx-auto mb-4" style={{ maxWidth: 60 }} />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {QUICK_FORMS.map(qf => {
+            const form = FORMS.find(f => f.id === qf.id)!;
+            const Icon = qf.icon;
+            return (
+              <Link key={qf.id} href={`/forms/${qf.id}`}>
+                <div className="p-5 bg-white border transition-all hover:shadow-md" style={{ borderColor: '#E8E4D8', cursor: 'pointer' }}>
+                  <Icon size={20} style={{ color: qf.color }} />
+                  <h4 className="text-sm font-semibold mt-3 mb-1" style={{ fontFamily: 'DM Sans, sans-serif', color: '#1A2B6D' }}>
+                    {form.title}
+                  </h4>
+                  <p className="text-xs" style={{ fontFamily: 'DM Sans, sans-serif', color: '#888' }}>
+                    {form.hpaReference}
+                  </p>
+                  {form.fee && (
+                    <div className="mt-2 text-xs font-semibold" style={{ color: '#C5A55A', fontFamily: 'DM Sans, sans-serif' }}>
+                      AED {form.fee.amount.toLocaleString()}
+                    </div>
+                  )}
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+        <div className="text-center mt-8">
+          <Link href="/forms">
+            <button className="text-sm font-semibold flex items-center gap-2 mx-auto" style={{ color: '#1A2B6D', fontFamily: 'DM Sans, sans-serif', background: 'none', border: 'none' }}>
+              View All 22 Forms
+              <ArrowRight size={14} />
+            </button>
+          </Link>
+        </div>
+      </section>
+
       {/* Prototype Notice */}
-      <section className="container py-12">
+      <section className="container pb-12">
         <div className="p-6 text-center" style={{ backgroundColor: '#FFF8E7', border: '1px solid #C5A55A44' }}>
           <h3 className="text-lg mb-2" style={{ fontFamily: 'Playfair Display, serif', color: '#1A2B6D' }}>
             Working Prototype
